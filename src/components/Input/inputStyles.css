@@ -1,0 +1,58 @@
+.inputv1>input.ant-input,
+.inputv1>input.ant-input:hover {
+    background: #fff;
+    outline: none;
+}
+
+.inputv1>input.ant-input,
+.inputv1>input.ant-input:hover,
+.inputv1>input.ant-input:focus {
+    /* border: 1px solid #A39B9B; */
+    box-shadow: none;
+}
+
+
+.inputv1>span>.ant-input-prefix {
+    margin-right: 10px;
+}
+
+.inputv1>input::placeholder {
+    font-size: 12px;
+    color: #AAA8A8;
+}
+
+.inputv1>input.ant-input,
+.inputv1>input.ant-input:hover {
+    background: #fff;
+    outline: none;
+}
+
+
+.inputv1>.ant-input-affix-wrapper>input.ant-input,
+.inputv1>.ant-input-affix-wrapper>input.ant-input:hover {
+    background: #F3F3F3;
+    outline: none;
+}
+
+.inputv1>.ant-input-affix-wrapper,
+.inputv1>.ant-input-affix-wrapper:hover,
+.inputv1>.ant-input-affix-wrapper:focus {
+    /* border: 1px solid #A39B9B; */
+    box-shadow: none;
+}
+
+
+.inputv1>span>.ant-input-prefix {
+    margin-right: 10px;
+}
+
+.inputv1>span>input::placeholder {
+    font-size: 12px;
+    color: #AAA8A8;
+}
+
+.inputv1>.ant-input-affix-wrapper,
+.inputv1>.ant-input-affix-wrapper:hover {
+    background: #F3F3F3;
+    outline: none;
+}

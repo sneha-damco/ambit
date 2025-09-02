@@ -1,0 +1,44 @@
+{
+  "colors": {
+    "themeColor": "#15779C",
+    "sidebarActiveElement": "#FF0000",
+    "sidebarInactiveElement": "#1C1B1F",
+    "sidebarHeading": "#090808",
+    "sidebarChatTitle": "#3F3E3E",
+    "sidebarChatSubTitle": "#878282",
+    "queryTime": "#A19F9F",
+    "footerText": "#6F6A6A",
+    "grayText": "#A5A5A5"
+  },
+  "backgroundColor": {
+    "themeBg": "#15779C",
+    "themeHoverBg": "#106585",
+    "sidebarNavigationBg": "#F3FBFF",
+    "sidebarChatBg": "#F4F9FC",
+    "btnPrimaryBg": "#1BB1E7",
+    "btnPrimaryHoverBg": "#084C64",
+    "btnSecondaryHoverBg": "#E2F5FF",
+    "userQueryBg": "#084C64",
+    "footerBg": "#ECF0F8",
+    "queriesContainerBg": "#ECF0FF",
+    "sidebarIconHoverBg": "#E7F4FB",
+    "sidebarChatHoverBg": "#E8F7FF",
+    "sidebarChatHoverOpacityBg": "rgba(128, 128, 128, 0.2)",
+    "sidebarSelectedChatBg": "#D4F0FF",
+    "textHighlightBg": "#ffff00"
+  },
+  "borderColor": {
+    "themeBorder": "#D8F1FF",
+    "sidebarChatBorder": "#E0EDF5",
+    "userQueryBorder": "#115F7A",
+    "botQueryBorder": "#E3E3E3",
+    "dividerGrayBorder": "#E0E0E0",
+    "searchInputBorder": "#DEE3EE",
+    "btnSecondaryHoverBorder": "#CCEBFC"
+  },
+  "fill": {
+    "queryIconFill": "#1C1B1F",
+    "chatIconGrayFill": "#8c8c8c"
+  },
+  "borderShadow": {}
+}

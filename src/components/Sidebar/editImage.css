@@ -1,0 +1,19 @@
+.custom-file-input::-webkit-file-upload-button {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.custom-file-input::-webkit-file-upload-button:hover {
+  background-color: #dbeafe;
+}
+
+*:focus {
+  outline: none !important;
+}
