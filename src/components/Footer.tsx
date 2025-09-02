@@ -11,6 +11,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { handleAskQuery } from '../store/action-creators/chatAction';
 import { useLocation, useParams } from 'react-router-dom';
 import { RootState } from '../store/store';
+import { log } from 'node:console';
 
 const Footer = () => {
   const {
@@ -96,8 +97,8 @@ const Footer = () => {
       dispatch({ type: TOGGLE_RESPONSE_LOADING, payload: true });
 
       const data = {
-        user_id: username, // Use username from token
-        llm: selectedModel,
+        user_id: 'admin_user', // Use username from token
+        llm: 'gpt-4.1',
         question: _query,
         chat_id: effectiveChatId,
       };
@@ -105,6 +106,8 @@ const Footer = () => {
       try {
         // Use the improved emit function with proper error handling
         await emitWithConnectionCheck('question', data);
+        console.log("question gng ------------",data);
+        
         await emitWithConnectionCheck(MESSAGE, { message: _query, chatId: chatId || uuidv4() });
 
         setQuery('');
@@ -117,6 +120,9 @@ const Footer = () => {
 
   useEffect(() => {
     const handleBotResponse = (data: any) => {
+
+      console.log("response from bot 🕵️‍♀️",data);
+      
       if (selectedConversationId || chat_id) {
         (dispatch as any)(handleAskQuery(data));
       } else {
@@ -158,6 +164,8 @@ const Footer = () => {
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+
+  
   return (
     <div className='p-16 flex flex-col gap-10 bg-[#ECF0F8] shadow-footerShadow'>
       {isChatPath && (hasActiveChat || isNewChat) && (
@@ -187,7 +195,7 @@ const Footer = () => {
                 rel='noopener noreferrer'
                 className='text-blue-500 hover:underline'
               >
-                Gradelink
+                Ambit
               </a>
               . All rights reserved.
             </div>

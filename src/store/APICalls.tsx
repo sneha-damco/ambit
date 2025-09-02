@@ -26,7 +26,7 @@ export const handleGetChats = async (dispatch: any) => {
     if (token) {
       try {
         const payload = token.split('.')[1];
-        fetchRoles = JSON.parse(atob(payload));
+        // fetchRoles = JSON.parse(atob(payload));
       } catch (err) {
         console.error('Invalid token format', err);
       }
@@ -34,7 +34,7 @@ export const handleGetChats = async (dispatch: any) => {
 
     const { data } = await getRequest(
       'get_chats',
-      { user_id: fetchRoles.sub },
+      { user_id: 'admin_user' },
       {
         headers: {
           Authorization: `Bearer ${token}`,

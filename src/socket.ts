@@ -1,7 +1,7 @@
 import { io, Socket } from 'socket.io-client';
 
 // Create socket instance with proper connection options
-export const socket: Socket = io('http://54.215.173.113:3001/', {
+export const socket: Socket = io('http://172.29.21.89:6001/', {
   autoConnect: true,
   reconnection: true,
   reconnectionAttempts: 10,

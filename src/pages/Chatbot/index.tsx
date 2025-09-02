@@ -311,9 +311,9 @@ const Chatbot = () => {
       <div className='flex flex-col gap-10'>
         <div className='py-20 border-b border-dividerGrayBorder'>
           <div className='flex flex-row items-center gap-4'>
-            <div className='flex'>
+            {/* <div className='flex'>
               <LLMDropdown selectedLLM={selectedLLM} setSelectedLLM={setSelectedLLM} />
-            </div>
+            </div> */}
             <div className='flex-1'>
               <InputV1
                 className='!border-searchInputBorder'
@@ -347,7 +347,7 @@ const Chatbot = () => {
               <h1 className='text-13 font-400 text-queryTime'>{extractTime(getCurrentDateTimeString())}</h1>
               <h1 className='rounded-tl-none border-botQueryBorder bg-white rounded-8 border-1 p-14 text-14 font-400'>
                 <div className='prose max-w-none'>
-                  Greetings, I am Gradelink AI Assistant! please ask anything about Gradelink servives and offerings. I would be happy to assist you
+                  Greetings, I am Ambit AI Assistant! please ask anything about Ambit servives and offerings. I would be happy to assist you
                 </div>
               </h1>
             </div>

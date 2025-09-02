@@ -57,7 +57,7 @@ interface State {
 const handleInitiateChat = (newConversationId: string | null) => {
   return {
     id: uuidv4(), // Changed from _id to id
-    content: 'Greetings, I am Gradelink AI Assistant! please ask anything about Gradelink servives and offerings. I would be happy to assist you',
+    content: 'Greetings, I am Ambit AI Assistant! please ask anything about Ambit servives and offerings. I would be happy to assist you',
     query: '', // Add missing query property
     response: '', // Add missing response property
     conversation_id: newConversationId,
@@ -152,12 +152,12 @@ const reducer = (state = initialState, action: any) => {
     // Create a greeting message for new chats
     const greetingMessage = handleInitiateChat(null);
     
-    const newChat: Chat = {
-      conversation_summary: '',
-      description: 'New Chat',
-      _id: '', // no ID yet, wait for backend to send it
-      created_at: getCurrentDateTimeString(),
-    };
+    // const newChat: Chat = {
+    //   conversation_summary: '',
+    //   description: 'New Chat',
+    //   _id: '', // no ID yet, wait for backend to send it
+    //   created_at: getCurrentDateTimeString(),
+    // };
 
     return {
       ...initialState,
