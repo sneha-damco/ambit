@@ -55,8 +55,10 @@ const App = () => {
 
   const privateRoute = _routeWithElementList?.map((route) => {
     const Element = route?.element;
+    // ✅ Fix the route path to handle root route properly
+    const routePath = route?.route === '/' ? '' : route?.route;
     return {
-      path: `/${route?.route}`,
+      path: routePath,
       element: (
         <ProtectedAdminRoute allowedRoles={[1, 2, 3]}>
           <Element />
@@ -87,6 +89,14 @@ const App = () => {
       path: '/',
       element: <Root />,
       children: [
+        {
+          index: true, // ✅ This makes the chatbot the default route for '/'
+          element: (
+            <ProtectedAdminRoute allowedRoles={[1, 2, 3]}>
+              <Chatbot />
+            </ProtectedAdminRoute>
+          ),
+        },
         ...privateRoute,
         {
           path: 'knowledge-source',
@@ -129,7 +139,7 @@ const App = () => {
           ),
         },
         {
-          path: 'chat/:chat_id', // ✅ NEW route for dynamic chatbot
+          path: 'chat/:chat_id',
           element: (
             <ProtectedAdminRoute allowedRoles={[1, 2, 3]}>
               <Chatbot />

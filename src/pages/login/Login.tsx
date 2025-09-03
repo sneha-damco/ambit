@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import { actionCreators } from '../../store';
 import GradeLinkIcon from '../../assets/svg/GradeLinkIcon';
 import login from '../../assets/images/background.png';
 import OIP from '../../assets/images/OIP.webp';
-
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { addToast, getUserDeatilsAction } from '../../store/action-creators';
+import { addToast } from '../../store/action-creators';
 import { damco } from '../../assets/images/index.img';
 import './login.css';
 
@@ -55,9 +52,7 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { content } = useSelector((s: any) => s?.content);
-  const { loginUser } = bindActionCreators(actionCreators, dispatch);
   const [showPassword, setShowPassword] = useState(false);
-  // const { user } = useSelector((state: any) => state.auth);
 
   const [creds, setCreds] = useState({
     username: '',
@@ -89,40 +84,29 @@ const Login = () => {
     return false;
   };
 
+  // ✅ No API calls - just redirect to chatbot
   const handleLogin = async (e: any) => {
     setIsLoading(true);
     e.preventDefault();
+    
     try {
-      await loginUser({
-        // login_id: creds?.username,
-        username: creds?.username,
-        password: creds?.password,
-      });
-      const msg = 'success_login';
-      // dispatch(showSuccessToast(content[msg]));
+      // ✅ Always allow login - no validation
       dispatch(
         addToast({
           severity: 'success',
-          msg,
+          msg: 'Login successful',
         })
       );
-      // localStorage.setItem('username', creds?.username);
-      dispatch(getUserDeatilsAction() as any);
 
+      // ✅ Direct redirect to chatbot
       navigate('/');
     } catch (error: any) {
-      const msg = error?.response?.data?.message ?? error?.message ?? error ?? content['error_something_went_wrong'];
-      // dispatch(showErrorToast(msg));
-      if (msg) {
-        dispatch(
-          addToast({
-            severity: 'error',
-            msg,
-          })
-        );
-      }
-
-      // alert(msg);
+      dispatch(
+        addToast({
+          severity: 'error',
+          msg: 'Something went wrong',
+        })
+      );
     } finally {
       setIsLoading(false);
     }
@@ -142,13 +126,7 @@ const Login = () => {
         style={{ backgroundImage: `url(${OIP})` }}
       >
         {/* Login card section */}
-        {/* border-1 border-modalBorderLightBlue px-30 pt-14 pb-40 flex flex-col gap-20 bg-loginCardBg rounded-6 */}
         <div className='w-full max-w-sm m-40 p-30 pt-9 pb-9 border border-modalBorderLightBlue bg-white rounded shadow-lg flex flex-col gap-5'>
-          {/* Logo */}
-          {/* <div className='flex justify-center mb-10 mr-24'>
-            <GradeLinkIcon className='w-50px h-[50px]' />
-          </div> */}
-
           {/* Username */}
           <InputV1
             placeholder='Username'
@@ -191,9 +169,10 @@ const Login = () => {
             disabled={validateLoginForm() || isLoading}
             className='bg-[#1BB1E7] text-white hover:bg-[#1198d4] w-full mt-6'
           />
+          
           <div>
             <div className='text-black-500 text-center mt-4'>
-              Don’t have an account? &nbsp;
+              Don't have an account? &nbsp;
               <a href='/signup' className='text-[#084C62] font-semibold hover:underline'>
                 Sign up
               </a>

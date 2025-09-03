@@ -1,33 +1,17 @@
 import React from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { isTokenExpired } from '../utils/functions';
+import { Outlet } from 'react-router-dom';
 
 interface ProtectedAdminRouteProps {
   auth?: {
     isAuthenticated: boolean;
     userInfo: { token: string };
   };
-  allowedRoles: number[]; // Roles allowed to access this route
+  allowedRoles: number[]; // Not used anymore
   children?: React.ReactNode;
 }
 
 const ProtectedAdminRoute: React.FC<ProtectedAdminRouteProps> = ({ allowedRoles, children }) => {
-  const location = useLocation();
-  const token = localStorage.getItem('token');
-
-  let fetchRoles;
-
-  if (token) {
-    fetchRoles = JSON.parse(atob(token.split('.')[1]));
-  }
-  const userRoles: number[] = Array.isArray(fetchRoles?.roles) ? fetchRoles?.roles.map(Number) : [];
-
-  const isAllowed = userRoles.some((role) => allowedRoles.includes(role));
-
-  if (!token || isTokenExpired(token) || !isAllowed) {
-    return <Navigate to='/login' replace state={{ from: location }} />;
-  }
-
+  // ✅ No authentication checks - always allow access
   return <>{children || <Outlet />}</>;
 };
 

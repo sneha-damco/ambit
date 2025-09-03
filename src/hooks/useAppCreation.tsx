@@ -9,7 +9,7 @@ import { actionCreators } from '../store';
 import { convertToLLMComparisionArray } from '../utils/functions';
 import { addToast } from '../store/action-creators';
 
-const apiUrl = import.meta.env.REACT_APP_SERVER_URL || 'http://54.215.173.113:3001';
+const apiUrl = import.meta.env.REACT_APP_SERVER_URL || 'http://172.29.21.89:6001/';
 
 const initialState = {
   isLoading: false,

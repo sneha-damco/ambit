@@ -7,41 +7,32 @@ import { clearProfileModal } from '../store/action-creators';
 const useAuth = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [userInfo, setUserInfo] = useState<IUserInfo>();
-
-  const { token, userId, role, username } = useSelector((state: any) => state?.login?.user);
-
-  const _token = localStorage.getItem('token') || token || '';
-  const _userId = parseInt(localStorage.getItem('userId') || '') || userId || 0;
-  const _role = localStorage.getItem('role') || role || '';
-  const _username = localStorage.getItem('username') || username || '';
+  const [isAuthenticated, setIsAuthenticated] = useState(true); // ✅ Always authenticated
+  const [userInfo, setUserInfo] = useState<IUserInfo>({
+    token: '',
+    userId: 1,
+    role: 'admin',
+    username: 'admin',
+  });
 
   const handleAuth = () => {
-    let newIsAuthenticated = false;
-    let newUserInfo;
-
-    if (_token && _userId && _role && _username) {
-      newIsAuthenticated = true;
-      newUserInfo = {
-        token: _token,
-        userId: _userId,
-        role: _role,
-        username: _username,
-      };
-
-      // updateUser();
-    }
-    setIsAuthenticated(newIsAuthenticated);
-    setUserInfo(newUserInfo);
+    // ✅ Always authenticated - no checks
+    setIsAuthenticated(true);
+    setUserInfo({
+      token: '',
+      userId: 1,
+      role: 'admin',
+      username: 'admin',
+    });
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    // ✅ Clear everything and redirect to root
     localStorage.clear();
     setIsAuthenticated(false);
     dispatch({ type: 'RESET_CHAT_QUERIES' });
     dispatch(clearProfileModal() as any);
+    
     const newUserInfo = {
       token: '',
       userId: 0,
@@ -49,13 +40,14 @@ const useAuth = () => {
       username: '',
     };
     setUserInfo(newUserInfo);
-    localStorage.removeItem('token');
-    navigate('/login');
+    
+    // ✅ Redirect to root (chatbot) instead of login
+    navigate('/');
   };
 
   useEffect(() => {
     handleAuth();
-  }, [_token, _userId, _role, _username]);
+  }, []);
 
   return { isAuthenticated, userInfo, handleLogout };
 };

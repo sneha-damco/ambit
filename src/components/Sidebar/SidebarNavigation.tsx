@@ -19,9 +19,9 @@ const SidebarNavigation = () => {
 
   let fetchRoles;
 
-  if (token) {
-    fetchRoles = JSON.parse(atob(token.split('.')[1]));
-  }
+  // if (token) {
+  //   fetchRoles = JSON.parse(atob(token.split('.')[1]));
+  // }
 
   const profileImage = useSelector((state: RootState) => state.profile.profileImage);
   const { features } = useSelector((s: any) => s?.content);
@@ -33,15 +33,15 @@ const SidebarNavigation = () => {
 
   let roleIds: number[] = [];
 
-  if (fetchRoles?.roles) {
-    if (Array.isArray(fetchRoles?.roles)) {
-      roleIds = fetchRoles?.roles.map((id: any) => Number(id));
-    } else if (typeof fetchRoles?.roles === 'string') {
-      roleIds = fetchRoles?.roles.split(',').map((id: string) => Number(id.trim()));
-    } else {
-      console.warn('Unexpected user.role format:', fetchRoles?.roles);
-    }
-  }
+  // if (fetchRoles?.roles) {
+  //   if (Array.isArray(fetchRoles?.roles)) {
+  //     roleIds = fetchRoles?.roles.map((id: any) => Number(id));
+  //   } else if (typeof fetchRoles?.roles === 'string') {
+  //     roleIds = fetchRoles?.roles.split(',').map((id: string) => Number(id.trim()));
+  //   } else {
+  //     console.warn('Unexpected user.role format:', fetchRoles?.roles);
+  //   }
+  // }
 
   const roleMap: Record<number, string> = {
     1: 'user',

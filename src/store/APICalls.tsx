@@ -13,7 +13,7 @@ import { bindActionCreators } from 'redux';
 import { actionCreators } from '.';
 import { isTokenExpired } from '../utils/functions';
 
-const apiUrl = import.meta.env.VITE_REACT_APP_SERVER_URL || 'http://54.215.173.113:3001/';
+const apiUrl = import.meta.env.VITE_REACT_APP_SERVER_URL || 'http://172.29.21.89:6001/';
 const baseUrl = apiUrl.endsWith('/') ? apiUrl : `${apiUrl}/`;
 
 export const handleGetChats = async (dispatch: any) => {
@@ -46,7 +46,7 @@ export const handleGetChats = async (dispatch: any) => {
     return data ?? [];
   } catch (err: any) {
     const token = localStorage.getItem('token');
-    if (token && !isTokenExpired(token)) {
+    // if (token && !isTokenExpired(token)) {
       const msg = err?.response?.data?.error ?? 'Unable to fetch chats';
       dispatch(
         addToast({
@@ -54,7 +54,7 @@ export const handleGetChats = async (dispatch: any) => {
           msg,
         })
       );
-    }
+    // }
   }
 };
 
@@ -262,7 +262,7 @@ export const getUserInfo = async () => {
 
       const userToken = {
         userId: response?.data?.id,
-        username: response?.data?.username,
+        username: 'admin_user',
         role: response?.data?.roles,
         profileImage: response?.data?.profile_pic,
       };
@@ -650,7 +650,7 @@ export const deleteUserProfileImage = async () => {
   if (token) {
     try {
       const payload = token.split('.')[1];
-      fetchRoles = JSON.parse(atob(payload));
+      // fetchRoles = JSON.parse(atob(payload));
     } catch (err) {
       console.error('Invalid token format', err);
     }
@@ -662,7 +662,7 @@ export const deleteUserProfileImage = async () => {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json', // this is required for file uploads
       },
-      data: { username: fetchRoles.sub },
+      data: { username: 1 },
     });
     return data ?? [];
   } catch (err: any) {

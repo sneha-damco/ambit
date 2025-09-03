@@ -65,9 +65,9 @@ const Chatbot = () => {
 
   let fetchUserName;
 
-  if (token) {
-    fetchUserName = JSON.parse(atob(token.split('.')[1]));
-  }
+  // if (token) {
+  //   fetchUserName = JSON.parse(atob(token.split('.')[1]));
+  // }
 
   const prevQueriesRef = useRef(queries);
   const prevResultRef = useRef(result);
@@ -282,7 +282,7 @@ const Chatbot = () => {
         <div className='pt-40 flex flex-col gap-36 items-center'>
           <div className='flex flex-col gap-2'>
             <h1 className='bg-gradient-to-r from-blue-500 to-green-500 text-transparent bg-clip-text text-30 font-400 text-center'>
-              Hello, {fetchUserName?.sub}
+              Hello, admin
             </h1>
             <h1 className='text-grayText text-30 font-400 text-center'>How can I help you today?</h1>
           </div>

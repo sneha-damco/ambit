@@ -35,16 +35,16 @@ const Navbar: React.FC<navBar> = ({ auth }) => {
 
   let fetchRoles: any = {};
 
-  try {
-    if (token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      fetchRoles = JSON.parse(atob(base64));
-    }
-  } catch (err) {
-    console.warn('Invalid token or decoding error:', err);
-    fetchRoles = {};
-  }
+  // try {
+  //   if (token) {
+  //     const base64Url = token.split('.')[1];
+  //     const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  //     fetchRoles = JSON.parse(atob(base64));
+  //   }
+  // } catch (err) {
+  //   console.warn('Invalid token or decoding error:', err);
+  //   fetchRoles = {};
+  // }
 
   let roleIds: number[] = [];
 

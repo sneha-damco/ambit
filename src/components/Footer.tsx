@@ -26,16 +26,16 @@ const Footer = () => {
   let fetchRoles: any = {};
   let username = 'unknown_user';
 
-  try {
-    if (token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      fetchRoles = JSON.parse(atob(base64));
-      username = fetchRoles.sub || 'unknown_user'; // Use 'sub' field from token as username
-    }
-  } catch (err) {
-    console.warn('Invalid token or decoding error:', err);
-  }
+  // try {
+  //   if (token) {
+  //     const base64Url = token.split('.')[1];
+  //     const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  //     // fetchRoles = JSON.parse(atob(base64));
+  //     username = fetchRoles.sub || 'unknown_user'; // Use 'sub' field from token as username
+  //   }
+  // } catch (err) {
+  //   console.warn('Invalid token or decoding error:', err);
+  // }
 
   const selectedLabel = useSelector((state: RootState) => state.llm);
   const selectedLLMs = useSelector((state: RootState) => state.llm.llms);

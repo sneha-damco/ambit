@@ -31,15 +31,9 @@ const EditImageModal = () => {
   const [preview, setPreview] = useState(profileImage);
   const [newImageFile, setNewImageFile] = useState<File | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  // const user = useSelector((state: RootState) => state.login.user);
 
-  const token = localStorage.getItem('token');
-
-  let fetchUserName: any;
-
-  if (token) {
-    fetchUserName = JSON.parse(atob(token.split('.')[1]));
-  }
+  // ✅ Static username - no token needed
+  const username = 'admin';
 
   useEffect(() => {
     setPreview(profileImage || '');
@@ -47,13 +41,11 @@ const EditImageModal = () => {
   }, [profileImage, isEditModalOpen]);
 
   const handleImageChange = (e: any) => {
-    const username = fetchUserName?.sub;
     const file = e.target.files?.[0];
 
     if (file && username) {
       setNewImageFile(file);
       setPreview(URL.createObjectURL(file));
-      // dispatch(setProfileImage(username, file) as any); // Corrected dispatch
     }
   };
 
@@ -62,11 +54,8 @@ const EditImageModal = () => {
   };
 
   const handleSave = () => {
-    const username = fetchUserName?.sub;
-
     if (username) {
       if (newImageFile) {
-        // const newUrl = URL.createObjectURL(newImageFile);
         dispatch(setProfileImage(username, newImageFile) as any);
       }
       dispatch(closeProfileModal() as any);
@@ -136,7 +125,7 @@ const EditImageModal = () => {
             sx={{
               position: 'absolute',
               bottom: 0,
-              right: 'calc(50% - 64px)', // align to avatar edge
+              right: 'calc(50% - 64px)',
               backgroundColor: '#fff',
               border: '1px solid #ccc',
               '&:hover': {

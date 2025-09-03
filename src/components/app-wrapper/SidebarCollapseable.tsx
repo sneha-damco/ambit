@@ -17,12 +17,12 @@ const SidebarCollapseable: React.FC<sidebar> = ({ backgroundColor }) => {
 
   let fetchRoles;
 
-  if (token) {
-    fetchRoles = JSON.parse(atob(token.split('.')[1]));
-  }
+  // if (token) {
+  //   fetchRoles = JSON.parse(atob(token.split('.')[1]));
+  // }
 
-  const isReviewer = fetchRoles?.roles.includes(2);
-  const isAdmin = fetchRoles?.roles.includes(3);
+  const isReviewer = 2
+  const isAdmin = 3
   const location = useLocation();
   const { content } = useSelector((s: any) => s?.content);
 
