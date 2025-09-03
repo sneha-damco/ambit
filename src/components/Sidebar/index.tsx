@@ -23,7 +23,7 @@ const Sidebar = () => {
         
         {/* SidebarChats - Add width class here */}
         {!isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && !isLogin && (
-            <div className="w-60"> {/* Added width container */}
+            <div className="w-80"> {/* Added width container */}
                 <SidebarChats />
             </div>
         )}

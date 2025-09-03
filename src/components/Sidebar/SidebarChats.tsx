@@ -138,8 +138,8 @@ const getDateValue = (date: ChatDate): string => {
             navigate('/chat/new', { state: { focusInput: true } }); // or just don't navigate with ID yet
           }}
           startIcon={NewChatIcon}
-          className='!justify-center gap-10 text-white bg-[#4873C7] hover:bg-[#3862A0]'
-          disabled={disableNewChatBtn}
+ className='!justify-center gap-10 text-white bg-[#4873C7] hover:bg-[#3862A0] mx-12' // ← Added mx-4 here        
+         disabled={disableNewChatBtn}
         />
       </div>
 
@@ -147,7 +147,7 @@ const getDateValue = (date: ChatDate): string => {
         <div className='flex items-center justify-between'>
           <h1 className='text-16 font-600 text-sidebarHeading'>Recent Conversations</h1>
           {/* Hide/show button for all screen sizes */}
-          <button
+          {/* <button
             onClick={() => setIsChatSectionCollapsed(!isChatSectionCollapsed)}
             className='p-1 hover:bg-gray-100 rounded transition-colors flex items-center gap-1'
             title={isChatSectionCollapsed ? 'Show conversations' : 'Hide conversations'}
@@ -163,7 +163,7 @@ const getDateValue = (date: ChatDate): string => {
             >
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
             </svg>
-          </button>
+          </button> */}
         </div>
         <div
           style={{
