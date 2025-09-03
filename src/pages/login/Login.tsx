@@ -4,6 +4,8 @@ import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../store';
 import GradeLinkIcon from '../../assets/svg/GradeLinkIcon';
 import login from '../../assets/images/background.png';
+import OIP from '../../assets/images/OIP.webp';
+
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
@@ -137,15 +139,15 @@ const Login = () => {
       {/* Background image section */}
       <div
         className='h-screen w-screen bg-blue-100 bg-cover bg-center flex items-center justify-end'
-        style={{ backgroundImage: `url(${login})` }}
+        style={{ backgroundImage: `url(${OIP})` }}
       >
         {/* Login card section */}
         {/* border-1 border-modalBorderLightBlue px-30 pt-14 pb-40 flex flex-col gap-20 bg-loginCardBg rounded-6 */}
         <div className='w-full max-w-sm m-40 p-30 pt-9 pb-9 border border-modalBorderLightBlue bg-white rounded shadow-lg flex flex-col gap-5'>
           {/* Logo */}
-          <div className='flex justify-center mb-10 mr-24'>
+          {/* <div className='flex justify-center mb-10 mr-24'>
             <GradeLinkIcon className='w-50px h-[50px]' />
-          </div>
+          </div> */}
 
           {/* Username */}
           <InputV1

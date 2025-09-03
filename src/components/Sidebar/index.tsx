@@ -14,8 +14,19 @@ const Sidebar = () => {
 
   return (
     <div className='flex'>
-            {!isLogin && !isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && <SidebarNavigation /> }
-      {!isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && !isLogin && <SidebarChats /> }
+        {/* SidebarNavigation - Add width class here */}
+        {!isLogin && !isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && (
+            
+                <SidebarNavigation />
+           
+        )}
+        
+        {/* SidebarChats - Add width class here */}
+        {!isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && !isLogin && (
+            <div className="w-60"> {/* Added width container */}
+                <SidebarChats />
+            </div>
+        )}
     </div>
   );
 };
