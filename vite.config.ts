@@ -19,7 +19,7 @@ export default defineConfig({
     // chunkSplitPlugin()
   ],
   server: {
-    port: 5174,
+    port: 5020,
   },
   build: {
     rollupOptions: {

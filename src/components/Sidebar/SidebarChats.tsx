@@ -127,8 +127,8 @@ const getDateValue = (date: ChatDate): string => {
     <div className='flex flex-col gap-10'>
       <div className='flex flex-col gap-30'>
         <div className='flex flex-col gap-4'>
-          <h1 className='text-20 font-600'>AMBIT ASSIST</h1>
-          <span className='text-[9px] leading-[1px] tracking-tighter'>{content?.navbar_subtitle}</span>
+          <h1 className='text-20 font-600 pl-18 pt-18 '>AMBIT ASSIST</h1>
+          <span className='text-[9px] leading-[1px] pl-18 tracking-tighter'>{content?.navbar_subtitle}</span>
         </div>
         <Button
           title='New Chat'
@@ -145,7 +145,7 @@ const getDateValue = (date: ChatDate): string => {
 
       <div className='pt-20 flex flex-col gap-14 h-full'>
         <div className='flex items-center justify-between'>
-          <h1 className='text-16 font-600 text-sidebarHeading'>Recent Conversations</h1>
+          <h1 className='text-16 font-600 text-sidebarHeading pl-10'>Recent Conversations</h1>
           {/* Hide/show button for all screen sizes */}
           {/* <button
             onClick={() => setIsChatSectionCollapsed(!isChatSectionCollapsed)}
@@ -169,6 +169,7 @@ const getDateValue = (date: ChatDate): string => {
           style={{
             height: 'calc(100vh - 350px)',
             minHeight: '420px',
+            margin:'10px'
           }}
           className={`sidebar-conversations overflow-y-auto flex flex-col gap-14 pr-10 transition-all duration-300 ${
             isChatSectionCollapsed ? 'hidden' : 'block'
