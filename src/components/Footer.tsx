@@ -190,12 +190,12 @@ const Footer = () => {
             <div className='text-center text-12 text-footerText mt-4'>
               Copyright © {new Date().getFullYear()}{' '}
               <a
-                href='https://www.gradelink.com/'
+                href='https://www.damcogroup.com/'
                 target='_blank'
                 rel='noopener noreferrer'
                 className='text-blue-500 hover:underline'
               >
-                Ambit
+                Damco
               </a>
               . All rights reserved.
             </div>
