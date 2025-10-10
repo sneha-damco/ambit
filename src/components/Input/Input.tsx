@@ -46,6 +46,10 @@ const InputV1 = forwardRef<HTMLInputElement, InputProps & {
           ':hover': {
             outline: 'none !important',
           },
+          '&.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'transparent',
+            boxShadow: 'none',
+          },
         }}
         className={`w-full h-[41px] bg-white text-sm placeholder:text-sm ${className} !pr-4 !pl-10`}
       />

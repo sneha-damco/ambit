@@ -167,7 +167,7 @@ const Footer = () => {
 
   
   return (
-    <div className='p-16 flex flex-col gap-10 bg-[#ECF0F8] shadow-footerShadow'>
+    <div className='p-16 flex flex-col gap-10 bg-[#FFF5F5] shadow-footerShadow'>
       {isChatPath && (hasActiveChat || isNewChat) && (
         <div className='flex gap-16'>
           <InputV1
@@ -177,7 +177,7 @@ const Footer = () => {
             value={query}
             onChange={handleQueryChange}
             placeholder='Type your query here'
-            className='h-[46px]'
+            className='h-[46px]  border-none'
             disabled={chatResponseLoading || isChatEnded}
             handleSubmitQuery={handleSubmitQuery}
           />
