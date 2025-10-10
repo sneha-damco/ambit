@@ -15,11 +15,11 @@ const Sidebar = () => {
   return (
     <div className='flex'>
         {/* SidebarNavigation - Add width class here */}
-        {!isLogin && !isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && (
+        {/* {!isLogin && !isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && (
             
                 <SidebarNavigation />
            
-        )}
+        )} */}
         
         {/* SidebarChats - Add width class here */}
         {!isKnowledgeSource && !isLibrarySource &&!isChatReviewScreen && !isUserDataScreen && !isEditChatScreen && !isLogin && (

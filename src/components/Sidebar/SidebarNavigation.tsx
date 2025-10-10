@@ -70,7 +70,7 @@ const SidebarNavigation = () => {
   };
 
   return (
-    <div className='pt-0 px-2 bg-[#4873C7] flex flex-col gap-24 border-themeBorder border-1'>
+    <div className='pt-0 px-2 bg-[#f30402] flex flex-col gap-24 border-themeBorder border-1'>
       <div className='flex flex-col h-full'>
         <div className='h-full'>
           {allowRouteList?.map(({ MenuIcon, activeRoutes, route, ...rest }, i) => {
@@ -113,11 +113,12 @@ const SidebarNavigation = () => {
           })}
         </div>
         <div className='border-t-1 border-themeBorder flex flex-col items-center gap-4 py-4'>
-          <div
+          
+          {/* <div
             className='w-12 h-12 flex items-center justify-center rounded-full  hover:bg-sidebarIconHoverBg cursor-pointer hover:scale-105 '
             onClick={() => dispatch(openProfileModal() as any)}
-          >
-            <Avatar
+          > */}
+            {/* <Avatar
               src={profileImage || undefined}
               alt='user_img'
               className='text-white hover:bg-[#084C64]'
@@ -127,10 +128,12 @@ const SidebarNavigation = () => {
                 border: '1px solid #e0e0e0', // gray-300
                 //  bgcolor: '#ffffff', // ⬅ White bg for icon only
               }}
-            >
-              {!profileImage && <PersonIcon />} {/* gray-400 */}
-            </Avatar>
-          </div>
+            > */}
+              {/* {!profileImage && <PersonIcon />} gray-400 */}
+            {/* </Avatar> */}
+          {/* </div> */}
+
+          
           {(isAdmin || isReviewer) && (
             <div className='p-16 hover:bg-sidebarIconHoverBg cursor-pointer hover:scale-105' onClick={settingsHandler}>
               <Link to={isAdmin ? '/knowledge-source' : '/chat-review'}>
@@ -139,9 +142,9 @@ const SidebarNavigation = () => {
             </div>
           )}
 
-          <div onClick={handleLogout} className='p-16 hover:bg-sidebarIconHoverBg cursor-pointer hover:scale-105'>
+          {/* <div onClick={handleLogout} className='p-16 hover:bg-sidebarIconHoverBg cursor-pointer hover:scale-105'>
             <LogoutIcon className='text-white hover:bg-[#084C64]' />
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

@@ -127,8 +127,13 @@ const getDateValue = (date: ChatDate): string => {
     <div className='flex flex-col gap-10'>
       <div className='flex flex-col gap-30'>
         <div className='flex flex-col gap-4'>
-          <h1 className='text-20 font-600 pl-18 pt-18 '>AMBIT ASSIST</h1>
-          <span className='text-[9px] leading-[1px] pl-18 tracking-tighter'>{content?.navbar_subtitle}</span>
+          {/* <h1 className='text-20 font-600 pl-18 pt-18 '>AMBIT ASSIST</h1> */}
+          <img
+    src='/AMBIT-AI-Logo3.jpg'
+    alt='AMBIT AI Logo'
+    className='w-[180px] h-auto pl-18 pt-18' // You can adjust width/height as needed
+  />
+          {/* <span className='text-[9px] leading-[1px] pl-18 tracking-tighter'>{content?.navbar_subtitle}</span> */}
         </div>
         <Button
           title='New Chat'
@@ -138,8 +143,8 @@ const getDateValue = (date: ChatDate): string => {
             navigate('/chat/new', { state: { focusInput: true } }); // or just don't navigate with ID yet
           }}
           startIcon={NewChatIcon}
- className='!justify-center gap-10 text-white bg-[#4873C7] hover:bg-[#3862A0] mx-12' // ← Added mx-4 here        
-         disabled={disableNewChatBtn}
+          className='!justify-center gap-10 text-white bg-[#f30402] hover:bg-[#f30402] disabled:bg-[#f30402] disabled:opacity-100 mx-12 focus:outline-none focus:ring-0'
+          disabled={disableNewChatBtn}
         />
       </div>
 

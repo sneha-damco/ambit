@@ -273,7 +273,7 @@ const Chatbot = () => {
     !chatResponseLoading 
   ) {
     return (
-      <div className='px-20 relative w-full h-full bg-gradient-to-b from-gray-200 to-gray-100'>
+      <div className='px-20 relative w-full h-full bg-[#FFF5F5]'>
         {chatQueriesLoading && (
           <div className='w-full h-full flex justify-center items-center absolute -left-0 top-5'>
             <CircularProgress size={35} />
@@ -281,9 +281,9 @@ const Chatbot = () => {
         )}
         <div className='pt-40 flex flex-col gap-36 items-center'>
           <div className='flex flex-col gap-2'>
-            <h1 className='bg-gradient-to-r from-blue-500 to-green-500 text-transparent bg-clip-text text-30 font-400 text-center'>
-              Hello, admin
-            </h1>
+            <h1 className='bg-gradient-to-r from-[#f30402] to-[#EB4A5E] text-transparent bg-clip-text text-30 font-400 text-center'>
+  Hello, admin
+</h1>
             <h1 className='text-grayText text-30 font-400 text-center'>How can I help you today?</h1>
           </div>
           <div className='flex justify-center'>
@@ -298,7 +298,7 @@ const Chatbot = () => {
 
   if (chatQueriesLoading && chat_id && chat_id !== 'new') {
     return (
-      <div className='px-20 relative w-full h-full bg-gradient-to-b from-gray-200 to-gray-100'>
+      <div className='px-20 relative w-full h-full bg-[#FFF5F5]'>
         <div className='w-full h-full flex justify-center items-center'>
           <CircularProgress size={35} />
         </div>
@@ -307,7 +307,7 @@ const Chatbot = () => {
   }
 
   return (
-    <div className='px-20 pb-10 flex flex-col gap-36 w-full h-full bg-gradient-to-b from-gray-200 to-gray-100'>
+    <div className='px-20 pb-10 flex flex-col gap-36 w-full h-full bg-[#FFF5F5]'>
       <div className='flex flex-col gap-10'>
         <div className='py-20 border-b border-dividerGrayBorder'>
           <div className='flex flex-row items-center gap-4'>
@@ -355,7 +355,7 @@ const Chatbot = () => {
         ) : (
           displayMessages?.map((item: Query, index: number) => {
             const uniqueKey = `${item.id}_${index}`;
-            const userStyle = 'rounded-tr-none border-userQueryBorder bg-[#004B5C] bg-userQueryBg text-white';
+            const userStyle = 'rounded-tr-none border-userQueryBorder bg-[#f30402] bg-userQueryBg text-white';
             const botStyle = 'rounded-tl-none border-botQueryBorder bg-white';
             return (
               <div key={uniqueKey} className='flex flex-col gap-36'>
