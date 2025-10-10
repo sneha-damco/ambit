@@ -173,7 +173,7 @@ const getDateValue = (date: ChatDate): string => {
         <div
           style={{
             height: 'calc(100vh - 350px)',
-            minHeight: '420px',
+            minHeight: '484px',
             margin:'10px'
           }}
           className={`sidebar-conversations overflow-y-auto flex flex-col gap-14 pr-10 transition-all duration-300 ${
