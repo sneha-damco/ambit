@@ -143,7 +143,7 @@ const getDateValue = (date: ChatDate): string => {
             navigate('/chat/new', { state: { focusInput: true } }); // or just don't navigate with ID yet
           }}
           startIcon={NewChatIcon}
-          className='!justify-center gap-10 text-white bg-[#f30402] hover:bg-[#f30402] disabled:bg-[#f30402] disabled:opacity-100 mx-12 focus:outline-none focus:ring-0'
+          className='!justify-center gap-10 text-white bg-[#f30402] hover:bg-[#f30402] !disabled:bg-[#f30402] !disabled:opacity-100 mx-12 focus:outline-none focus:ring-0'
           disabled={disableNewChatBtn}
         />
       </div>
